@@ -127,6 +127,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Connected Services\WsAutenticacionRef\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Connected Services\WsConsultasAlmacenRef\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -150,10 +155,39 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\WsAutenticacionRef\ServicioAutenticacion.wsdl" />
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.AutenticarResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.CambiarEstadoUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.CrearUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.ModificarUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.PingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.Respuesta.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.RespuestaLogin.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\WsConsultasAlmacenRef\ServicioConsultasAlmacen.disco" />
     <None Include="Connected Services\WsConsultasAlmacenRef\configuration91.svcinfo" />
     <None Include="Connected Services\WsConsultasAlmacenRef\configuration.svcinfo" />
     <None Include="Connected Services\WsConsultasAlmacenRef\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\WsAutenticacionRef\ServicioAutenticacion.disco" />
+    <None Include="Connected Services\WsAutenticacionRef\configuration91.svcinfo" />
+    <None Include="Connected Services\WsAutenticacionRef\configuration.svcinfo" />
+    <None Include="Connected Services\WsAutenticacionRef\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
@@ -298,6 +332,7 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\WsAlmacenRef\" />
+    <WCFMetadataStorage Include="Connected Services\WsAutenticacionRef\" />
     <WCFMetadataStorage Include="Connected Services\WsConsultasAlmacenRef\" />
   </ItemGroup>
   <PropertyGroup>
