@@ -3,3 +3,18 @@
 bitacora_almacen.txt
 bitacora.txt
 out/
+
+# Archivos temporales de Visual Studio
+.vs/
+bin/
+obj/
+*.csproj.user
+
+# Paquetes NuGet descargados
+packages/
+
+
+# Bibliotecas nativas copiadas por MongoDB.Driver
+ProyectoProgra4/ws/WsConsultasUsuarios/libmongocrypt.dylib
+ProyectoProgra4/ws/WsConsultasUsuarios/libmongocrypt.so
+ProyectoProgra4/ws/WsConsultasUsuarios/mongocrypt.dll
