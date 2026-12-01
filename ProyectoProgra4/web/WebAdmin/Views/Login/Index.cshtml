@@ -1,0 +1,166 @@
+﻿
+@model WebAdmin.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Iniciar sesión";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iniciar sesión - Nova Online</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 390px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+            box-sizing: border-box;
+        }
+
+            .login-card h1 {
+                margin: 0 0 8px;
+                text-align: center;
+                color: #17365d;
+                font-size: 27px;
+            }
+
+        .subtitle {
+            text-align: center;
+            color: #687586;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 7px;
+                font-weight: bold;
+                color: #344054;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd3dd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #2463a6;
+            }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #174b82;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+            .btn-login:hover {
+                background: #10385f;
+            }
+
+        .validation-summary-errors,
+        .field-validation-error {
+            color: #b42318;
+            font-size: 13px;
+        }
+
+        .validation-summary-errors {
+            margin-bottom: 16px;
+        }
+
+        .footer {
+            margin-top: 24px;
+            text-align: center;
+            color: #98a2b3;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-card">
+        <h1>Nova Online</h1>
+        <p class="subtitle">Acceso administrativo</p>
+
+        @using (Html.BeginForm("Index", "Login", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="returnUrl"
+                   value="@ViewBag.ReturnUrl" />
+
+            @Html.ValidationSummary(true, "")
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Usuario)
+
+                @Html.TextBoxFor(
+                         m => m.Usuario,
+                         new
+                         {
+                             @class = "form-control",
+                             autocomplete = "username",
+                             placeholder = "Ingrese su usuario"
+                         }
+                     )
+
+                @Html.ValidationMessageFor(m => m.Usuario)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Contrasena)
+
+                @Html.PasswordFor(
+                         m => m.Contrasena,
+                         new
+                         {
+                             @class = "form-control",
+                             autocomplete = "current-password",
+                             placeholder = "Ingrese su contraseña"
+                         }
+                     )
+
+                @Html.ValidationMessageFor(m => m.Contrasena)
+            </div>
+
+            <button type="submit" class="btn-login">
+                Iniciar sesión
+            </button>
+        }
+
+        <div class="footer">
+            Sistema de Ventas y Distribución
+        </div>
+    </main>
+</body>
+</html>
