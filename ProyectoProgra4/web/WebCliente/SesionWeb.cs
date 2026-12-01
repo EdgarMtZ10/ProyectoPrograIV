@@ -21,14 +21,17 @@ namespace WebCliente
         }
     }
 
-    // Acceso a la sesión del sitio del cliente.
-    // Solo se guarda la identificación del cliente, su nombre, su correo y el carrito.
+    // Acceso a la sesión del sitio del cliente 
     
     public static class SesionWeb
     {
-        private const string ClaveId = "Cliente.Id";
-        private const string ClaveNombre = "Cliente.Nombre";
-        private const string ClaveCorreo = "Cliente.Correo";
+        // Tipo de usuario cliente, fijo en el código 
+        public const string TipoCliente = "2";
+
+        private const string ClaveId = "Id";
+        private const string ClaveUsuario = "Usuario";
+        private const string ClaveCorreo = "Correo";
+        private const string ClaveTipo = "Tipo";
         private const string ClaveCarrito = "Carrito";
 
         private static HttpSessionState Sesion
@@ -36,37 +39,46 @@ namespace WebCliente
             get { return HttpContext.Current.Session; }
         }
 
-        // ---------- Cliente ----------
+        // ---------- Usuario validado ----------
 
-        public static bool HayCliente
-        {
-            get { return !string.IsNullOrEmpty(IdCliente); }
-        }
-
-        public static string IdCliente
+        // Identificación del cliente (la que devuelve Autenticar)
+        public static string Id
         {
             get { return Sesion[ClaveId] as string; }
         }
 
-        public static string NombreCliente
+        // Nombre de usuario con el que ingresó 
+        public static string Usuario
         {
-            get { return Sesion[ClaveNombre] as string; }
+            get { return Sesion[ClaveUsuario] as string; }
         }
 
-        public static string CorreoCliente
+        public static string Correo
         {
             get { return Sesion[ClaveCorreo] as string; }
         }
 
-        // Se llama cuando el login fue exitoso. El carrito que ya tenía se conserva.
-        public static void IniciarCliente(string identificacion, string nombre, string correo)
+        public static string Tipo
         {
-            Sesion[ClaveId] = (identificacion ?? "").Trim();
-            Sesion[ClaveNombre] = (nombre ?? "").Trim();
-            Sesion[ClaveCorreo] = (correo ?? "").Trim();
+            get { return Sesion[ClaveTipo] as string; }
         }
 
-        // Salir: borra todo, incluido el carrito
+        // Hay un cliente validado en la sesión
+        public static bool HayCliente
+        {
+            get { return !string.IsNullOrEmpty(Id) && Tipo == TipoCliente; }
+        }
+
+        // Se llama cuando el login fue exitoso. El carrito que ya tenía se conserva.
+        public static void Iniciar(string id, string usuario, string correo, string tipo)
+        {
+            Sesion[ClaveId] = (id ?? "").Trim();
+            Sesion[ClaveUsuario] = (usuario ?? "").Trim();
+            Sesion[ClaveCorreo] = (correo ?? "").Trim();
+            Sesion[ClaveTipo] = (tipo ?? "").Trim();
+        }
+
+        // Salir: borra todo
         public static void Cerrar()
         {
             Sesion.Clear();
@@ -123,7 +135,7 @@ namespace WebCliente
             }
         }
 
-        // Cambia la cantidad de una línea; con 0 o menos la quita
+        // Cambia la cantidad de una línea con 0 o menos la quita
         public static void CambiarCantidad(string noProducto, int cantidad)
         {
             LineaCarrito linea = BuscarLinea(noProducto);

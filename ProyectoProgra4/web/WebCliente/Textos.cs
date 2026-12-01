@@ -6,27 +6,43 @@ using System.Text.RegularExpressions;
 
 namespace WebCliente
 {
-    // Mensajes del sitio y conversiones entre el formato de los servicios y el de la pantalla.
-    
+    // Mensajes del sitio 
     public static class Textos
     {
-        // ---------- Mensajes ----------
+        // ---------- Mensajes  ----------
 
-        public const string MsgExitoso = "Exitoso";
+        public const string MsgCompraExitosa = "¡Compra realizada de forma exitosa!";             // CLIENTE1
+        public const string MsgErrorProceso = "Error al realizar el proceso";                     // CLIENTE1 (+ detalle)
+        public const string MsgConfirmarAgregar = "¿Desea agregar el producto al carrito de compras?"; // CLIENTE1
+        public const string MsgRegistroExitoso = "Registro exitoso";                              // CLIENTE2
+        public const string MsgModificacionExitosa = "Modificación realizada de forma exitosa";   // CLIENTE2
+        public const string MsgCredencialesIncorrectas = "Usuario y/o contraseña incorrectos";    // CLIENTE3
+
+        // ---------- Detalles que acompañan a los mensajes  ----------
+
         public const string MsgSinConexion = "No se pudo conectar con el servicio. Intente de nuevo más tarde.";
-        public const string MsgSesionRequerida = "Debe iniciar sesión para continuar.";
+        public const string MsgCorreoNoEnviado = "No se pudo enviar el correo electrónico con la factura.";
+        public const string MsgPreguntarCantidad = "¿Cuántas unidades desea agregar?";
         public const string MsgSinResultados = "No se encontraron resultados.";
-        public const string MsgCarritoVacio = "El carrito está vacío.";
+        public const string MsgCarritoVacio = "El carrito de compras está vacío.";
 
         // Mismo separador que usa WsVerificador entre un error y otro
         public const string SeparadorErrores = " | ";
+
+        // "Error al realizar el proceso" + detalle
+        public static string ErrorProceso(string detalle)
+        {
+            return string.IsNullOrWhiteSpace(detalle)
+                ? MsgErrorProceso
+                : MsgErrorProceso + SeparadorErrores + detalle.Trim();
+        }
 
         public static string CampoObligatorio(string campo)
         {
             return campo + ": es obligatorio.";
         }
 
-        // "A | B | C" - ["A", "B", "C"] para mostrar un error por línea
+        // "A | B | C" -> ["A", "B", "C"] para mostrar un error por línea
         public static List<string> PartirErrores(string mensaje)
         {
             return (mensaje ?? "")
@@ -49,13 +65,13 @@ namespace WebCliente
         private const string FormatoServicio = "yyyyMMdd";
         private const string FormatoVista = "dd/MM/yyyy";
 
-        // Fecha de hoy como la pide RegistrarCompraCliente
+        
         public static string HoyServicio()
         {
             return DateTime.Now.ToString(FormatoServicio, Invariante);
         }
 
-        // "20261128" - "28/11/2026"; si no es una fecha válida se devuelve tal cual
+        
         public static string FechaVista(string fechaServicio)
         {
             DateTime fecha;
@@ -65,7 +81,7 @@ namespace WebCliente
             return fechaServicio ?? "";
         }
 
-        // "28/11/2026" o "1/2/2026" - "20261128" / "20260201"; null si no es válida
+       
         public static string FechaServicio(string fechaVista)
         {
             DateTime fecha;
@@ -75,17 +91,17 @@ namespace WebCliente
             return null;
         }
 
-        // ---------- Montos ----------
+        // ---------- Montos  ----------
 
         private const string Colon = "\u20A1"; // ₡
 
-        // 17500m - "17500.00"
+        
         public static string MontoServicio(decimal monto)
         {
             return Math.Round(monto, 2, MidpointRounding.AwayFromZero).ToString("0.00", Invariante);
         }
 
-        // "17500.00", "17,500.00" o "₡17,500" - 17500m; null si no es un monto
+        
         public static decimal? LeerMonto(string monto)
         {
             string limpio = (monto ?? "").Replace(Colon, "").Replace(",", "").Replace(" ", "").Trim();
@@ -95,13 +111,13 @@ namespace WebCliente
             return null;
         }
 
-        // 17500m - "₡17,500.00"
+        
         public static string MontoVista(decimal monto)
         {
             return Colon + monto.ToString("#,##0.00", Invariante);
         }
 
-        // "17500.00" - "₡17,500.00"; si no es un monto se devuelve tal cual
+        
         public static string MontoVista(string montoServicio)
         {
             decimal? valor = LeerMonto(montoServicio);
@@ -114,8 +130,7 @@ namespace WebCliente
         private static readonly Regex RxMesAnio = new Regex(@"^(\d{1,2})/(\d{4})$");
         private static readonly Regex RxMonto = new Regex(@"^\u20A1?\s*(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?$");
 
-        // Convierte lo que escribe el usuario al formato en que el servicio guarda los datos,
-      
+        
         public static string FiltroServicio(string filtro)
         {
             string texto = (filtro ?? "").Trim();
