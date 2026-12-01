@@ -1,0 +1,39 @@
+﻿@model List<WebCliente.LineaCarrito>
+@{
+    ViewBag.Title = "Carrito de compras";
+}
+
+<h2 class="mb-4">Carrito de compras</h2>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info">@WebCliente.Textos.MsgCarritoVacio</div>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th class="text-end">Precio</th>
+                <th class="text-end">Cantidad</th>
+                <th class="text-end">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var linea in Model)
+            {
+                <tr>
+                    <td>@linea.NoProducto</td>
+                    <td>@linea.Nombre</td>
+                    <td class="text-end">@WebCliente.Textos.MontoVista(linea.Precio)</td>
+                    <td class="text-end">@linea.Cantidad</td>
+                    <td class="text-end">@WebCliente.Textos.MontoVista(linea.Subtotal)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@Html.ActionLink("Seguir comprando", "Index", "Tienda", null, new { @class = "btn btn-outline-secondary" })

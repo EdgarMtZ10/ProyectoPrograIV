@@ -1,0 +1,36 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <h2 class="mb-4">Login</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger" role="alert">@ViewBag.Error</div>
+        }
+
+        @using (Html.BeginForm("Index", "Login", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("returnUrl", (string)ViewBag.ReturnUrl)
+
+            <div class="mb-3">
+                <label for="usuario" class="form-label">Usuario</label>
+                <input type="text" id="usuario" name="usuario" class="form-control" value="@ViewBag.Usuario"
+                       maxlength="50" autocomplete="username" required autofocus />
+                @Html.ValidationMessage("usuario", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-3">
+                <label for="contrasena" class="form-label">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" class="form-control"
+                       maxlength="14" autocomplete="current-password" required />
+                @Html.ValidationMessage("contrasena", new { @class = "text-danger small" })
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+        }
+
+        <p class=" mt-3
