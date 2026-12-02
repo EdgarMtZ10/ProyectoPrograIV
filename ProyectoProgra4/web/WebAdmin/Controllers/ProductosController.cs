@@ -5,10 +5,12 @@ using System.Web.Mvc;
 using WebAdmin.Models;
 using WebAdmin.WsAlmacenRef;
 using WebAdmin.WsConsultasAlmacenRef;
+using WebAdmin.Filters;
 
 namespace WebAdmin.Controllers
 {
     // Controlador para consulta, registro y modificacion de productos (Historia ADM2)
+    [AdminAuthorize]
     public class ProductosController : Controller
     {
         // GET: Productos (lista y filtra productos mediante WsConsultasAlmacen)
