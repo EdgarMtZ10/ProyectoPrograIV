@@ -2,15 +2,18 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.ServiceModel;
 using System.Web.Mvc;
 using WebAdmin.Models;
 using WebAdmin.WsAlmacenRef;
 using WebAdmin.WsConsultasAlmacenRef;
+using WebAdmin.Filters;
 
 namespace WebAdmin.Controllers
 {
     // Controlador para consulta y registro de compras a proveedores (Historia ADM4)
+    [AdminAuthorize]
     public class ComprasController : Controller
     {
         // GET: Compras (lista las ultimas 10 compras filtradas)

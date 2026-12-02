@@ -4,10 +4,12 @@ using System.Web.Mvc;
 using WebAdmin.Models;
 using WebAdmin.WsAlmacenRef;
 using WebAdmin.WsConsultasAlmacenRef;
+using WebAdmin.Filters;
 
 namespace WebAdmin.Controllers
 {
     // Controlador para consulta, registro y modificacion de proveedores (Historia ADM3)
+    [AdminAuthorize]
     public class ProveedoresController : Controller
     {
         // GET: Proveedores (lista y filtra proveedores mediante WsConsultasAlmacen)
