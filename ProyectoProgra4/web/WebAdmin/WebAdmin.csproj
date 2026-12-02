@@ -122,7 +122,13 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Connected Services\WsConsultasUsuariosRef\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\UsuariosController.cs" />
     <Compile Include="Filters\AdminAuthorizeAttribute.cs" />
     <Compile Include="Helpers\CifradoAes.cs" />
     <Compile Include="Connected Services\WsAlmacenRef\Reference.cs">
@@ -147,7 +153,11 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\CorreoUsuarios.cs" />
+    <Compile Include="Helpers\GeneradorContrasenas.cs" />
     <Compile Include="Models\AlmacenViewModels.cs" />
+    <Compile Include="Models\CrearUsuarioViewModel.cs" />
+    <Compile Include="Models\EditarUsuarioViewModel.cs" />
     <Compile Include="Models\LoginViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Helpers\SesionWeb.cs" />
@@ -193,6 +203,13 @@
     <None Include="Connected Services\WsAutenticacionRef\configuration91.svcinfo" />
     <None Include="Connected Services\WsAutenticacionRef\configuration.svcinfo" />
     <None Include="Connected Services\WsAutenticacionRef\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\WsConsultasUsuariosRef\ServicioConsultasUsuarios.disco" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\configuration91.svcinfo" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\configuration.svcinfo" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
@@ -269,6 +286,16 @@
     <Content Include="Connected Services\WsConsultasAlmacenRef\WebAdmin.WsConsultasAlmacenRef.ProveedorDto.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\WsConsultasUsuariosRef\ServicioConsultasUsuarios.wsdl" />
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebAdmin.WsConsultasUsuariosRef.ListarUsuariosResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebAdmin.WsConsultasUsuariosRef.ObtenerUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebAdmin.WsConsultasUsuariosRef.UsuarioDto.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -302,6 +329,9 @@
     <Content Include="Views\Compras\Detalle.cshtml" />
     <Content Include="Views\Compras\Registrar.cshtml" />
     <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Usuarios\Index.cshtml" />
+    <Content Include="Views\Usuarios\Crear.cshtml" />
+    <Content Include="Views\Usuarios\Editar.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -340,6 +370,7 @@
     <WCFMetadataStorage Include="Connected Services\WsAlmacenRef\" />
     <WCFMetadataStorage Include="Connected Services\WsAutenticacionRef\" />
     <WCFMetadataStorage Include="Connected Services\WsConsultasAlmacenRef\" />
+    <WCFMetadataStorage Include="Connected Services\WsConsultasUsuariosRef\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

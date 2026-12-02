@@ -1,0 +1,83 @@
+﻿
+@model WebAdmin.Models.CrearUsuarioViewModel
+
+@{
+    ViewBag.Title = "Registrar Usuario";
+}
+
+<div class="container mt-4">
+    <h2>Registrar Usuario</h2>
+    <p class="text-muted">
+        Registro de nuevos administradores de Nova Online
+    </p>
+
+    <hr />
+
+    @using (Html.BeginForm("Crear", "Usuarios", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.Identificacion)
+                @Html.TextBoxFor(m => m.Identificacion,
+                         new { @class = "form-control", maxlength = "9" })
+                @Html.ValidationMessageFor(m => m.Identificacion, "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.Nombre)
+                @Html.TextBoxFor(m => m.Nombre,
+                         new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Nombre, "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.PrimerApellido)
+                @Html.TextBoxFor(m => m.PrimerApellido,
+                         new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.PrimerApellido, "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.SegundoApellido)
+                @Html.TextBoxFor(m => m.SegundoApellido,
+                         new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.SegundoApellido, "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.Correo)
+                @Html.TextBoxFor(m => m.Correo,
+                         new { @class = "form-control", type = "email" })
+                @Html.ValidationMessageFor(m => m.Correo, "",
+                         new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.Usuario)
+                @Html.TextBoxFor(m => m.Usuario,
+                         new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Usuario, "",
+                         new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-success">
+                Registrar Usuario
+            </button>
+
+            <a href="@Url.Action("Index", "Usuarios")"
+               class="btn btn-secondary">
+                Cancelar
+            </a>
+        </div>
+    }
+</div>
