@@ -122,7 +122,15 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Filters\AdminAuthorizeAttribute.cs" />
+    <Compile Include="Helpers\CifradoAes.cs" />
     <Compile Include="Connected Services\WsAlmacenRef\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\WsAutenticacionRef\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -140,7 +148,9 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AlmacenViewModels.cs" />
+    <Compile Include="Models\LoginViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Helpers\SesionWeb.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Connected Services\WsAlmacenRef\ServicioAlmacen.disco" />
@@ -150,10 +160,39 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\WsAutenticacionRef\ServicioAutenticacion.wsdl" />
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.AutenticarResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.CambiarEstadoUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.CrearUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.ModificarUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.PingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.Respuesta.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsAutenticacionRef\WebAdmin.WsAutenticacionRef.RespuestaLogin.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\WsConsultasAlmacenRef\ServicioConsultasAlmacen.disco" />
     <None Include="Connected Services\WsConsultasAlmacenRef\configuration91.svcinfo" />
     <None Include="Connected Services\WsConsultasAlmacenRef\configuration.svcinfo" />
     <None Include="Connected Services\WsConsultasAlmacenRef\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\WsAutenticacionRef\ServicioAutenticacion.disco" />
+    <None Include="Connected Services\WsAutenticacionRef\configuration91.svcinfo" />
+    <None Include="Connected Services\WsAutenticacionRef\configuration.svcinfo" />
+    <None Include="Connected Services\WsAutenticacionRef\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
@@ -262,6 +301,7 @@
     <Content Include="Views\Compras\Index.cshtml" />
     <Content Include="Views\Compras\Detalle.cshtml" />
     <Content Include="Views\Compras\Registrar.cshtml" />
+    <Content Include="Views\Login\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -298,6 +338,7 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\WsAlmacenRef\" />
+    <WCFMetadataStorage Include="Connected Services\WsAutenticacionRef\" />
     <WCFMetadataStorage Include="Connected Services\WsConsultasAlmacenRef\" />
   </ItemGroup>
   <PropertyGroup>
