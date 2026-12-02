@@ -15,6 +15,7 @@ namespace WebAdmin.Helpers
         private static readonly string IV =
             "1234567890123456";
 
+        // Cifrar texto
         public static string Cifrar(string textoPlano)
         {
             if (string.IsNullOrEmpty(textoPlano))
@@ -39,6 +40,31 @@ namespace WebAdmin.Helpers
                     }
 
                     return Convert.ToBase64String(ms.ToArray());
+                }
+            }
+        }
+
+        // Descifrar texto
+        public static string Descifrar(string textoCifrado)
+        {
+            if (string.IsNullOrEmpty(textoCifrado))
+                return textoCifrado;
+
+            byte[] datos = Convert.FromBase64String(textoCifrado);
+
+            using (Aes aes = Aes.Create())
+            {
+                aes.Key = Encoding.UTF8.GetBytes(Clave);
+                aes.IV = Encoding.UTF8.GetBytes(IV);
+
+                using (MemoryStream ms = new MemoryStream(datos))
+                using (CryptoStream cs = new CryptoStream(
+                    ms,
+                    aes.CreateDecryptor(),
+                    CryptoStreamMode.Read))
+                using (StreamReader lector = new StreamReader(cs, Encoding.UTF8))
+                {
+                    return lector.ReadToEnd();
                 }
             }
         }
