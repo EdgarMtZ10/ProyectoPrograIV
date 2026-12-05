@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://novaonline.cr/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://novaonline.cr/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://novaonline.cr/">
+      <s:element name="Ping">
+        <s:complexType />
+      </s:element>
+      <s:element name="PingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PingResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerCliente">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="identificacion" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerClienteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerClienteResult" type="tns:ClienteDto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ClienteDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Identificacion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SiglasPais" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Nombre" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrimerApellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SegundoApellido" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Correo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Telefono" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Direccion" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SiguienteNumeroCompra">
+        <s:complexType />
+      </s:element>
+      <s:element name="SiguienteNumeroCompraResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SiguienteNumeroCompraResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarPedidos">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idCliente" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="filtro" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pagina" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListarPedidosResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ListarPedidosResult" type="tns:PaginaPedidosDto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PaginaPedidosDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Pedidos" type="tns:ArrayOfPedidoDto" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pagina" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotalPaginas" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotalRegistros" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPedidoDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PedidoDto" nillable="true" type="tns:PedidoDto" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PedidoDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroCompra" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FechaCompra" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotalCompra" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ObtenerPedido">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="idCliente" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="numeroCompra" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObtenerPedidoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObtenerPedidoResult" type="tns:PedidoDetalleDto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PedidoDetalleDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="NumeroCompra" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FechaCompra" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TotalCompra" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Lineas" type="tns:ArrayOfLineaPedidoDto" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfLineaPedidoDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="LineaPedidoDto" nillable="true" type="tns:LineaPedidoDto" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="LineaPedidoDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Codigo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Cantidad" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="PingSoapIn">
+    <wsdl:part name="parameters" element="tns:Ping" />
+  </wsdl:message>
+  <wsdl:message name="PingSoapOut">
+    <wsdl:part name="parameters" element="tns:PingResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerClienteSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerCliente" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerClienteSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="SiguienteNumeroCompraSoapIn">
+    <wsdl:part name="parameters" element="tns:SiguienteNumeroCompra" />
+  </wsdl:message>
+  <wsdl:message name="SiguienteNumeroCompraSoapOut">
+    <wsdl:part name="parameters" element="tns:SiguienteNumeroCompraResponse" />
+  </wsdl:message>
+  <wsdl:message name="ListarPedidosSoapIn">
+    <wsdl:part name="parameters" element="tns:ListarPedidos" />
+  </wsdl:message>
+  <wsdl:message name="ListarPedidosSoapOut">
+    <wsdl:part name="parameters" element="tns:ListarPedidosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerPedidoSoapIn">
+    <wsdl:part name="parameters" element="tns:ObtenerPedido" />
+  </wsdl:message>
+  <wsdl:message name="ObtenerPedidoSoapOut">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ServicioConsultasVerificadorSoap">
+    <wsdl:operation name="Ping">
+      <wsdl:input message="tns:PingSoapIn" />
+      <wsdl:output message="tns:PingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCliente">
+      <wsdl:input message="tns:ObtenerClienteSoapIn" />
+      <wsdl:output message="tns:ObtenerClienteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SiguienteNumeroCompra">
+      <wsdl:input message="tns:SiguienteNumeroCompraSoapIn" />
+      <wsdl:output message="tns:SiguienteNumeroCompraSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ListarPedidos">
+      <wsdl:input message="tns:ListarPedidosSoapIn" />
+      <wsdl:output message="tns:ListarPedidosSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedido">
+      <wsdl:input message="tns:ObtenerPedidoSoapIn" />
+      <wsdl:output message="tns:ObtenerPedidoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServicioConsultasVerificadorSoap" type="tns:ServicioConsultasVerificadorSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Ping">
+      <soap:operation soapAction="http://novaonline.cr/Ping" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCliente">
+      <soap:operation soapAction="http://novaonline.cr/ObtenerCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SiguienteNumeroCompra">
+      <soap:operation soapAction="http://novaonline.cr/SiguienteNumeroCompra" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarPedidos">
+      <soap:operation soapAction="http://novaonline.cr/ListarPedidos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedido">
+      <soap:operation soapAction="http://novaonline.cr/ObtenerPedido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServicioConsultasVerificadorSoap12" type="tns:ServicioConsultasVerificadorSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Ping">
+      <soap12:operation soapAction="http://novaonline.cr/Ping" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCliente">
+      <soap12:operation soapAction="http://novaonline.cr/ObtenerCliente" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SiguienteNumeroCompra">
+      <soap12:operation soapAction="http://novaonline.cr/SiguienteNumeroCompra" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListarPedidos">
+      <soap12:operation soapAction="http://novaonline.cr/ListarPedidos" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedido">
+      <soap12:operation soapAction="http://novaonline.cr/ObtenerPedido" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ServicioConsultasVerificador">
+    <wsdl:port name="ServicioConsultasVerificadorSoap" binding="tns:ServicioConsultasVerificadorSoap">
+      <soap:address location="http://localhost:5500/ServicioConsultasVerificador.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServicioConsultasVerificadorSoap12" binding="tns:ServicioConsultasVerificadorSoap12">
+      <soap12:address location="http://localhost:5500/ServicioConsultasVerificador.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

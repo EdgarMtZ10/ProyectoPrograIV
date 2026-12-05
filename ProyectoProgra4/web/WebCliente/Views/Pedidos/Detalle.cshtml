@@ -1,0 +1,44 @@
+﻿@model WebCliente.Models.DetallePedidoVista
+@{
+    ViewBag.Title = "Detalle del pedido";
+}
+
+<h2 class="mb-4">Detalle del pedido</h2>
+
+@if (ViewBag.Aviso != null)
+{
+    <div class="alert alert-warning">@ViewBag.Aviso</div>
+}
+
+<dl class="row mb-4">
+    <dt class="col-sm-3">Número de compra</dt>
+    <dd class="col-sm-9">@Model.NumeroCompra</dd>
+
+    <dt class="col-sm-3">Fecha</dt>
+    <dd class="col-sm-9">@Model.Fecha</dd>
+
+    <dt class="col-sm-3">Total</dt>
+    <dd class="col-sm-9">@Model.Total</dd>
+</dl>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th class="text-end">Cantidad</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var linea in Model.Lineas)
+        {
+            <tr>
+                <td>@linea.Codigo</td>
+                <td>@linea.Nombre</td>
+                <td class="text-end">@linea.Cantidad</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@Html.ActionLink("Volver a pedidos", "Index", "Pedidos", null, new { @class = "btn btn-outline-secondary" })
