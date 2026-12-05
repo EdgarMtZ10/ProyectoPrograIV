@@ -1,5 +1,6 @@
-﻿using System.Web;
+﻿
 using System.Web.Mvc;
+using WebAdmin.Filters;
 
 namespace WebAdmin
 {
@@ -7,7 +8,11 @@ namespace WebAdmin
     {
         public static void RegisterGlobalFilters(GlobalFilterCollection filters)
         {
+            // Mantener el manejo de errores existente.
             filters.Add(new HandleErrorAttribute());
+
+            // ADM1: exigir sesión administrativa en WebAdmin.
+            filters.Add(new AdminAuthorizeAttribute());
         }
     }
 }
