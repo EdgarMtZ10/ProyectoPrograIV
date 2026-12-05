@@ -343,6 +343,37 @@
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
+  <!-- CLIENTE2 (Josue): registro y edicion de clientes + referencia WsConsultasUsuarios -->
+  <ItemGroup>
+    <Compile Include="Connected Services\WsConsultasUsuariosRef\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\RegistroController.cs" />
+    <Compile Include="Models\EditarClienteViewModel.cs" />
+    <Compile Include="Models\RegistroClienteViewModel.cs" />
+    <Content Include="Views\Registro\Index.cshtml" />
+    <Content Include="Views\Registro\Editar.cshtml" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\ServicioConsultasUsuarios.disco" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\ServicioConsultasUsuarios.wsdl" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\configuration91.svcinfo" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\configuration.svcinfo" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebCliente.WsConsultasUsuariosRef.ListarUsuariosResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebCliente.WsConsultasUsuariosRef.ObtenerUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebCliente.WsConsultasUsuariosRef.UsuarioDto.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <WCFMetadataStorage Include="Connected Services\WsConsultasUsuariosRef\" />
+  </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
