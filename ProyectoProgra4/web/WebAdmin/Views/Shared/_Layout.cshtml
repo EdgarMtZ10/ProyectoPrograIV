@@ -1,48 +1,72 @@
-﻿
+﻿@using WebAdmin.Helpers
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
+    <title>@ViewBag.Title - Nova Online</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
 </head>
-<body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-        <div class="container">
-            @Html.ActionLink("NovaOnline", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                @if (WebAdmin.Helpers.SesionWeb.EsAdministrador)
-                {
-                    <ul class="navbar-nav flex-grow-1">
-                        <li>@Html.ActionLink("Productos", "Index", "Productos", new { area = "" }, new { @class = "nav-link" })</li>
-                        <li>@Html.ActionLink("Proveedores", "Index", "Proveedores", new { area = "" }, new { @class = "nav-link" })</li>
-                        <li>@Html.ActionLink("Ingresos de Productos", "Index", "Compras", new { area = "" }, new { @class = "nav-link" })</li>
-                        <li>@Html.ActionLink("Usuarios", "Index", "Usuarios", new { area = "" }, new { @class = "nav-link" })</li>
-                    </ul>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index", "Home")">
+                    <img src="@Url.Content("~/Content/img/logo.svg")" alt="Logo de Nova Online" width="40" height="40" class="me-2" />
+                    Nova Online
+                </a>
 
-                    using (Html.BeginForm("CerrarSesion", "Login", FormMethod.Post, new { @class = "d-flex" }))
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    @if (SesionWeb.EsAdministrador)
                     {
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">@Html.ActionLink("Productos", "Index", "Productos", new { area = "" }, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("Proveedores", "Index", "Proveedores", new { area = "" }, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("Ingresos de Productos", "Index", "Compras", new { area = "" }, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("Usuarios", "Index", "Usuarios", new { area = "" }, new { @class = "nav-link" })</li>
+                        </ul>
+
+                        <ul class="navbar-nav align-items-md-center">
+                            <li class="nav-item">
+                                <span class="navbar-text me-2">@SesionWeb.Usuario</span>
+                            </li>
+                            <li class="nav-item">
+                                @using (Html.BeginForm("CerrarSesion", "Login", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="nav-link btn btn-link">Salir</button>
+                                }
+                            </li>
+                        </ul>
                     }
-                }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-light mt-4 py-3">
+        <div class="container d-md-flex justify-content-between">
+            <div>
+                <strong>Nova Online</strong><br />
+                Cartago, Costa Rica
+            </div>
+            <div class="text-md-end">
+                Teléfono: 2550-0000<br />
+                Correo: <a class="link-light" href="mailto:contacto@novaonline.cr">contacto@novaonline.cr</a>
             </div>
         </div>
-    </nav>
-    <div class="container body-content">
-        @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year NovaOnline</p>
-        </footer>
-    </div>
+        <div class="container text-center small mt-2">&copy; @DateTime.Now.Year Nova Online</div>
+    </footer>
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
