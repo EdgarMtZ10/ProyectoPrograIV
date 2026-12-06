@@ -133,7 +133,17 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Connected Services\WsConsultasUsuariosRef\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Connected Services\WsConsultasVerificadorRef\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\WsVerificadorRef\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -141,11 +151,13 @@
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\PedidosController.cs" />
     <Compile Include="Controllers\TiendaController.cs" />
+    <Compile Include="CorreoFactura.cs" />
     <Compile Include="Filtros\RequiereClienteAttribute.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\DetallePedidoVista.cs" />
+    <Compile Include="Models\PagoVista.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SesionWeb.cs" />
     <Compile Include="Textos.cs" />
@@ -188,6 +200,16 @@
     <Content Include="Connected Services\WsConsultasAlmacenRef\WebCliente.WsConsultasAlmacenRef.ProveedorDto.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\WsConsultasUsuariosRef\ServicioConsultasUsuarios.wsdl" />
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebCliente.WsConsultasUsuariosRef.ListarUsuariosResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebCliente.WsConsultasUsuariosRef.ObtenerUsuarioResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsConsultasUsuariosRef\WebCliente.WsConsultasUsuariosRef.UsuarioDto.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\WsConsultasVerificadorRef\configuration91.svcinfo" />
     <None Include="Connected Services\WsConsultasVerificadorRef\configuration.svcinfo" />
     <None Include="Connected Services\WsConsultasVerificadorRef\Reference.svcmap">
@@ -197,6 +219,18 @@
     <None Include="Connected Services\WsConsultasAlmacenRef\configuration91.svcinfo" />
     <None Include="Connected Services\WsConsultasAlmacenRef\configuration.svcinfo" />
     <None Include="Connected Services\WsConsultasAlmacenRef\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\WsVerificadorRef\configuration91.svcinfo" />
+    <None Include="Connected Services\WsVerificadorRef\configuration.svcinfo" />
+    <None Include="Connected Services\WsVerificadorRef\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\WsConsultasUsuariosRef\configuration91.svcinfo" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\configuration.svcinfo" />
+    <None Include="Connected Services\WsConsultasUsuariosRef\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
@@ -273,6 +307,19 @@
     <Content Include="Connected Services\WsConsultasVerificadorRef\WebCliente.WsConsultasVerificadorRef.SiguienteNumeroCompraResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\WsVerificadorRef\ServicioVerificador.wsdl" />
+    <Content Include="Connected Services\WsVerificadorRef\WebCliente.WsVerificadorRef.MantenimientoClienteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsVerificadorRef\WebCliente.WsVerificadorRef.PingResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsVerificadorRef\WebCliente.WsVerificadorRef.RegistrarCompraClienteResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\WsVerificadorRef\WebCliente.WsVerificadorRef.Respuesta.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -337,7 +384,9 @@
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\WsAutenticacionRef\" />
     <WCFMetadataStorage Include="Connected Services\WsConsultasAlmacenRef\" />
+    <WCFMetadataStorage Include="Connected Services\WsConsultasUsuariosRef\" />
     <WCFMetadataStorage Include="Connected Services\WsConsultasVerificadorRef\" />
+    <WCFMetadataStorage Include="Connected Services\WsVerificadorRef\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

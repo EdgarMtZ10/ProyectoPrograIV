@@ -1,11 +1,12 @@
-﻿@model List<WebCliente.LineaCarrito>
+﻿@model WebCliente.Models.PagoVista
 @{
     ViewBag.Title = "Carrito de compras";
+    var carrito = WebCliente.SesionWeb.Carrito;
 }
 
 <h2 class="mb-4">Carrito de compras</h2>
 
-@if (Model == null || Model.Count == 0)
+@if (carrito.Count == 0)
 {
     <div class="alert alert-info">@WebCliente.Textos.MsgCarritoVacio</div>
 }
@@ -23,7 +24,7 @@ else
             </tr>
         </thead>
         <tbody>
-            @foreach (var linea in Model)
+            @foreach (var linea in carrito)
             {
                 <tr>
                     <td>@linea.NoProducto</td>
@@ -61,7 +62,84 @@ else
         </tfoot>
     </table>
 
-    @*  aquí va el formulario de pago *@
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="h5 mb-3">Pago</h3>
+
+            @using (Html.BeginForm("Pagar", "Tienda", FormMethod.Post, new { id = "formPago" }))
+            {
+                @Html.AntiForgeryToken()
+
+                if (Model.PedirFacturacion)
+                {
+                    <fieldset class="mb-4">
+                        <legend class="h6">Datos de facturación</legend>
+                        <p class="text-muted small mb-2">Solo se solicitan en su primera compra.</p>
+                        <div class="row g-3">
+                            <div class="col-sm-2">
+                                <label for="Pais" class="form-label">País</label>
+                                <input type="text" id="Pais" name="Pais" value="@Model.Pais" maxlength="2"
+                                       class="form-control text-uppercase" required />
+                                @Html.ValidationMessage("Pais", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-sm-4">
+                                <label for="Telefono" class="form-label">Teléfono</label>
+                                <input type="tel" id="Telefono" name="Telefono" value="@Model.Telefono" maxlength="18"
+                                       class="form-control" placeholder="8888-8888" required />
+                                @Html.ValidationMessage("Telefono", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="Direccion" class="form-label">Dirección</label>
+                                <input type="text" id="Direccion" name="Direccion" value="@Model.Direccion" maxlength="150"
+                                       class="form-control" required />
+                                @Html.ValidationMessage("Direccion", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+                    </fieldset>
+                }
+
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label for="NumeroTarjeta" class="form-label">Número de tarjeta</label>
+                        <input type="text" id="NumeroTarjeta" name="NumeroTarjeta" maxlength="23" inputmode="numeric"
+                               autocomplete="cc-number" class="form-control" required />
+                        @Html.ValidationMessage("NumeroTarjeta", new { @class = "text-danger small" })
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <label for="FechaVencimiento" class="form-label">Fecha de vencimiento</label>
+                        <input type="text" id="FechaVencimiento" name="FechaVencimiento" value="@Model.FechaVencimiento"
+                               maxlength="5" placeholder="MM/AA" autocomplete="cc-exp" class="form-control" required />
+                        @Html.ValidationMessage("FechaVencimiento", new { @class = "text-danger small" })
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <label for="CodigoVerificacion" class="form-label">Código de verificación</label>
+                        <input type="password" id="CodigoVerificacion" name="CodigoVerificacion" maxlength="4"
+                               inputmode="numeric" autocomplete="cc-csc" class="form-control" required />
+                        @Html.ValidationMessage("CodigoVerificacion", new { @class = "text-danger small" })
+                    </div>
+                </div>
+
+                <button type="submit" id="btnPagar" class="btn btn-success mt-3">
+                    Pagar @WebCliente.Textos.MontoVista(WebCliente.SesionWeb.TotalCarrito)
+                </button>
+            }
+        </div>
+    </div>
 }
 
 @Html.ActionLink("Seguir comprando", "Index", "Tienda", null, new { @class = "btn btn-outline-secondary" })
+
+@section scripts {
+    <script>
+        // Evita pagar dos veces por doble clic mientras se procesa la compra
+        (function () {
+            var form = document.getElementById('formPago');
+            if (!form) return;
+            form.addEventListener('submit', function () {
+                var boton = document.getElementById('btnPagar');
+                boton.disabled = true;
+                boton.textContent = 'Procesando...';
+            });
+        })();
+    </script>
+}
