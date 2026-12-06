@@ -1,0 +1,122 @@
+﻿@model WebCliente.Models.RegistroClienteViewModel
+
+@{
+    ViewBag.Title = "Registro de cliente";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+
+            <h2 class="mb-3">Registro de cliente</h2>
+
+            <p class="text-muted">
+                Complete sus datos para crear una cuenta en Nova Online.
+            </p>
+
+            @using (Html.BeginForm("Index", "Registro", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(false, "", new
+                {
+                    @class = "text-danger mb-3"
+                })
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Identificacion,
+                             new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Identificacion,
+                             new { @class = "form-control", maxlength = "10" })
+                    @Html.ValidationMessageFor(m => m.Identificacion,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Nombre,
+                             new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Nombre,
+                             new { @class = "form-control", maxlength = "40" })
+                    @Html.ValidationMessageFor(m => m.Nombre,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.PrimerApellido,
+                             new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.PrimerApellido,
+                             new { @class = "form-control", maxlength = "40" })
+                    @Html.ValidationMessageFor(m => m.PrimerApellido,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.SegundoApellido,
+                             new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.SegundoApellido,
+                             new { @class = "form-control", maxlength = "40" })
+                    @Html.ValidationMessageFor(m => m.SegundoApellido,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Correo,
+                             new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Correo,
+                             new
+                             {
+                                 @class = "form-control",
+                                 type = "email",
+                                 maxlength = "100"
+                             })
+                    @Html.ValidationMessageFor(m => m.Correo,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Usuario,
+                             new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Usuario,
+                             new { @class = "form-control", maxlength = "50" })
+                    @Html.ValidationMessageFor(m => m.Usuario,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Contrasena,
+                             new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.Contrasena,
+                             new { @class = "form-control", maxlength = "14" })
+                    @Html.ValidationMessageFor(m => m.Contrasena,
+                             "", new { @class = "text-danger" })
+
+                    <small class="text-muted">
+                        Debe contener exactamente 14 caracteres,
+                        incluyendo mayúscula, minúscula, número y símbolo.
+                    </small>
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.ConfirmarContrasena,
+                             new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.ConfirmarContrasena,
+                             new { @class = "form-control", maxlength = "14" })
+                    @Html.ValidationMessageFor(m => m.ConfirmarContrasena,
+                             "", new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Registrarse
+                </button>
+
+                @Html.ActionLink(
+                         "Volver al inicio de sesión",
+                         "Index",
+                         "Login",
+                         null,
+                         new { @class = "btn btn-outline-secondary ms-2" }
+                     )
+            }
+        </div>
+    </div>
+</div>
