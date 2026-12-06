@@ -1,0 +1,104 @@
+﻿@using WebCliente
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Nova Online</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+            <div class="container">
+                @* logo y nombre del sitio *@
+                <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index", "Tienda")">
+                    <img src="@Url.Content("~/Content/img/logo.svg")" alt="Logo de Nova Online" width="40" height="40" class="me-2" />
+                    Nova Online
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    @* Menú principal  *@
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">@Html.ActionLink("Registro", "Index", "Registro", null, new { @class = "nav-link" })</li>
+                        <li class="nav-item">@Html.ActionLink("Login", "Index", "Login", null, new { @class = "nav-link" })</li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Carrito", "Tienda")">
+                                Carrito de compras
+                                @if (SesionWeb.CantidadArticulos > 0)
+                                {
+                                    <span class="badge bg-primary">@SesionWeb.CantidadArticulos</span>
+                                }
+                            </a>
+                        </li>
+                        <li class="nav-item">@Html.ActionLink("Pedidos", "Index", "Pedidos", null, new { @class = "nav-link" })</li>
+                    </ul>
+
+                    @* usuario ingresado y Salir *@
+                    @if (SesionWeb.HayCliente)
+                    {
+                        <ul class="navbar-nav align-items-md-center">
+                            <li class="nav-item">
+                                <span class="navbar-text me-2">@SesionWeb.Usuario</span>
+                            </li>
+                            <li class="nav-item">
+                                @using (Html.BeginForm("Salir", "Login", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="nav-link btn btn-link">Salir</button>
+                                }
+                            </li>
+                        </ul>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container flex-grow-1">
+        @* Mensajes comunes *@
+        @if (TempData["Exito"] != null)
+        {
+            <div class="alert alert-success" role="alert">@TempData["Exito"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger" role="alert">
+                <ul class="mb-0">
+                    @foreach (string error in Textos.PartirErrores(TempData["Error"] as string))
+                    {
+                        <li>@error</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    @* Pie de página con la información de contacto de la empresa *@
+    <footer class="bg-dark text-light mt-4 py-3">
+        <div class="container d-md-flex justify-content-between">
+            <div>
+                <strong>Nova Online</strong><br />
+                Cartago, Costa Rica
+            </div>
+            <div class="text-md-end">
+                Teléfono: 2550-0000<br />
+                Correo: <a class="link-light" href="mailto:contacto@novaonline.cr">contacto@novaonline.cr</a>
+            </div>
+        </div>
+        <div class="container text-center small mt-2">&copy; @DateTime.Now.Year Nova Online</div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,90 @@
+﻿@model WebCliente.WsConsultasAlmacenRef.ProductoDto[]
+@{
+    ViewBag.Title = "Productos";
+}
+
+<h2 class="mb-2">Productos disponibles</h2>
+<p class="text-muted">Haga doble clic en un producto (o use el botón Agregar) para agregarlo al carrito de compras.</p>
+
+@if (Model.Length == 0)
+{
+    <div class="alert alert-info">@WebCliente.Textos.MsgSinResultados</div>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th class="text-end">Precio</th>
+                <th class="text-end">Cantidad disponible</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var producto in Model)
+            {
+                bool agotado = producto.Cantidad == "0";
+                <tr data-codigo="@producto.NoProducto" data-disponible="@producto.Cantidad"
+                    style="cursor: pointer" title="Doble clic para agregar al carrito">
+                    <td>@producto.Nombre</td>
+                    <td class="text-end">@WebCliente.Textos.MontoVista(producto.Precio)</td>
+                    <td class="text-end">@(agotado ? "Agotado" : producto.Cantidad)</td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-primary" @(agotado ? "disabled" : "")>Agregar</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@* Formulario que se envía después de confirmar y pedir la cantidad *@
+@using (Html.BeginForm("Agregar", "Tienda", FormMethod.Post, new { id = "formAgregar" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="noProducto" />
+    <input type="hidden" name="cantidad" />
+}
+
+@section scripts {
+    <script>
+        (function () {
+            var msgConfirmar = @Html.Raw(System.Web.HttpUtility.JavaScriptStringEncode(WebCliente.Textos.MsgConfirmarAgregar, true));
+            var msgCantidad = @Html.Raw(System.Web.HttpUtility.JavaScriptStringEncode(WebCliente.Textos.MsgPreguntarCantidad, true));
+            var form = document.getElementById('formAgregar');
+
+            function agregar(fila) {
+                var disponible = parseInt(fila.getAttribute('data-disponible'), 10);
+                if (!(disponible > 0)) {
+                    alert('El producto no tiene unidades disponibles.');
+                    return;
+                }
+                if (!confirm(msgConfirmar)) return;
+
+                var texto = prompt(msgCantidad, '1');
+                if (texto === null) return;
+                texto = texto.trim();
+
+                if (!/^\d{1,7}$/.test(texto) || parseInt(texto, 10) <= 0) {
+                    alert('La cantidad debe ser un número entero mayor que cero.');
+                    return;
+                }
+                if (parseInt(texto, 10) > disponible) {
+                    alert('Solo hay ' + disponible + ' unidades disponibles.');
+                    return;
+                }
+
+                form.elements['noProducto'].value = fila.getAttribute('data-codigo');
+                form.elements['cantidad'].value = texto;
+                form.submit();
+            }
+
+            document.querySelectorAll('tr[data-codigo]').forEach(function (fila) {
+                fila.addEventListener('dblclick', function () { agregar(fila); });
+                var boton = fila.querySelector('button');
+                if (boton) boton.addEventListener('click', function () { agregar(fila); });
+            });
+        })();
+    </script>
+}
