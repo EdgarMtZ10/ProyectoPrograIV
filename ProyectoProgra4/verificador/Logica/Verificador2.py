@@ -154,6 +154,9 @@ def _registrar(c):
     
     if respuesta != Almacen.EXITOSO:
         print(f"[VERIFICADOR2] EL almacen rechazo la compra {c['numero_compra']}: {respuesta}")
+        if "NUMERO DE COMPRA" in respuesta:
+            # El almacen ya tiene una salida con ese numero 
+            return _error(STATUS_PROCESO, [("numero_compra", "Ese número ya existe en el almacén.")])
         campo, detalle = ERRORES_ALMACEN.get(respuesta, ("almacen", f"El almacén rechazó la compra ({respuesta})."))
         return _error(STATUS_PROCESO, [(campo, detalle)])
     

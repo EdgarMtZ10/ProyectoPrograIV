@@ -1,52 +1,73 @@
-GUIA DE EJECUCION DEL PROYECTO
+# Nova Online - Sistema de Ventas y Distribución
 
-1. Configurar las Bases de Datos (Solo la primera vez)
+Proyecto final de Programación IV (CUC, III Cuatrimestre 2026).
+Integrantes: Jean Carlo Navarro, Edgar Martínez y Josué.
 
-SQL Server (Almacén): Abra el archivo almacen\bd\almacen.sql en SQL Server Management Studio y ejecútelo con F5. Verifique que el usuario "sa" esté activo y el puerto TCP/IP 1433 habilitado.
+## ¿Qué contiene?
 
-MySQL (Verificador):
-Abra el archivo DataBase\SCRIPT_MYSQL_SISTEMAVERIFICADOR.sql en MySQL Workbench y ejecútelo presionando el botón del rayo.
-Abra el archivo verificador\config.py y escriba ahí su contraseña real de MySQL.
+| Carpeta | Componente | Tecnología | Puerto |
+|---|---|---|---|
+| `almacen` | Almacén (productos, proveedores, compras, salidas) | Java + SQL Server | 5000 |
+| `verificador` | Verificador (clientes y compras de clientes) | Python + MySQL | 5001 |
+| `ws/WsAlmacen` | Servicio web del almacén | C# ASMX | 5100 |
+| `ws/WsVerificador` | Servicio web del verificador | C# ASMX | 5200 |
+| `ws/WsAutenticacion` | Login y registro de usuarios | C# ASMX + MongoDB | 5300 |
+| `ws/WsConsultasAlmacen` | Consultas del almacén | C# ASMX + SQL Server | 5400 |
+| `ws/WsConsultasVerificador` | Consultas de clientes y pedidos | C# ASMX + MySQL | 5500 |
+| `ws/WsConsultasUsuarios` | Consultas de usuarios | C# ASMX + MongoDB | 5600 |
+| `web/WebAdmin` | Sitio administrativo | ASP.NET MVC 5 | 5700 |
+| `web/WebCliente` | Tienda en línea para clientes | ASP.NET MVC 5 | 5800 |
+| `simulador` | Simulador de pruebas por sockets (avance 1) | C# WinForms | — |
 
-MongoDB (Autenticación y Verificador): Asegúrese de tener el servicio de MongoDB local en ejecución (puerto 27017 por defecto). Si cuenta con un script o archivo JSON de respaldo, importe la colección inicial para tener al menos un usuario de prueba.
+Todos los proyectos C# usan .NET Framework 4.7.2. Los datos sensibles viajan cifrados con AES.
 
-Configuración: Revise los archivos de configuración (como verificador\config.py o propiedades de Java) para colocar sus credenciales reales de bases de datos.
+## 1. Bases de datos (solo la primera vez)
 
-2. Iniciar los Servidores Backend (Sockets)
-Servidor del Almacén (Java):
-Abra una terminal en la carpeta principal ProyectoProgra4.
+- **SQL Server:** ejecutar `almacen/bd/almacen.sql` en SSMS (crea `NovaOnlineAlmacen`). El usuario `sa` debe estar activo y el TCP/IP en el puerto 1433.
+- **MySQL:** ejecutar `DataBase/SCRIPT_MYSQL_SISTEMAVERIFICADOR.sql` en Workbench (crea `SistemaVerificador`). Poner la contraseña de MySQL en `verificador/config.py`.
+- **MongoDB:** con el servicio encendido (puerto 27017), ejecutar `ws/WsAutenticacion/bd/autenticacion.js` en mongosh. Crea la base `NovaOnline` con un usuario administrador y un cliente de prueba.
 
-Para compilar (solo si hubo cambios):
+## 2. Encender los servidores (en este orden)
 
-PowerShell
+**Almacén** (terminal en `ProyectoProgra4`):
+
+```powershell
 Get-ChildItem -Recurse almacen -Filter *.java | Resolve-Path -Relative | Out-File -Encoding ascii fuentes.txt
 javac -encoding UTF-8 -d bin -cp "lib\mssql-jdbc-13.6.0.jre11.jar" '@fuentes.txt'
-Para ejecutar (cambie CLAVE_SA por su contraseña):
-
-PowerShell
 java -cp "bin;lib\mssql-jdbc-13.6.0.jre11.jar" almacen.socket.Main 5000 localhost 1433 NovaOnlineAlmacen sa CLAVE_SA
-Servidor Verificador (Python):
-Abra una segunda terminal y entre a la carpeta verificador.
+```
 
-Instale dependencias (incluyendo el driver de Mongo si es la primera vez):
+**Verificador** (otra terminal):
 
-PowerShell
-pip install mysql-connector-python pymongo
-Levante el servidor:
-
-PowerShell
+```powershell
+pip install mysql-connector-python
 cd verificador
 py servidor.py
-3. Levantar los Web Services SOAP 
-El simulador se comunica mediante servicios intermediarios (WsAlmacen y WsVerificador).
+```
 
-Abra las soluciones de los Web Services en Visual Studio y ejecútelos (F5) para que el servidor IIS Express los levante en sus respectivos puertos (localhost:5100 y localhost:5200).
+## 3. Servicios web y sitios
 
-Deje las pestañas del navegador abiertas en segundo plano.
+Abrir cada solución (`.sln` o `.slnx`) en Visual Studio y ejecutarla. Los servicios van antes que los sitios:
 
-*Nota de Seguridad: Si al correr los servicios Visual Studio arroja error porque Windows bloqueó las DLLs descargadas, vaya a la carpeta bin del servicio, elimínela por completo y haga clic en Recompilar Solución.*
+1. `WsAlmacen`, `WsVerificador`, `WsAutenticacion`
+2. `WsConsultasAlmacen`, `WsConsultasVerificador`, `WsConsultasUsuarios`
+3. `WebAdmin` (http://localhost:5700) y `WebCliente` (http://localhost:5800)
 
-4. Ejecutar el Simulador Gráfico (C#)
-Vaya a la carpeta del cliente (ej. ProyectoProgra4\simulador2) y abra la solución en Visual Studio.
+**Correo:** para que se envíen la factura y la contraseña de los usuarios nuevos:
+- WebCliente: crear `web/WebCliente/Secretos.config` con `SmtpUsuario` y `SmtpContrasena` (no se sube al repositorio).
+- WebAdmin: crear las variables de entorno de usuario `NOVA_SMTP_USUARIO` y `NOVA_SMTP_CLAVE` y reiniciar Visual Studio.
 
-*Nota:(Para detener los servidores Java y Python, vaya a sus respectivas terminales y presione Ctrl + C).*
+## 4. Bitácoras
+
+Cada componente guarda una línea JSON por movimiento (fecha, entrada, salida y resultado):
+
+- Verificador: `verificador/bitacora.txt`
+- Almacén: `bitacora_almacen.txt` (en la carpeta desde donde se ejecuta)
+- WsVerificador y WsAutenticacion: carpeta `App_Data` de cada servicio
+
+## Problemas comunes
+
+- **Visual Studio no compila porque Windows bloqueó las DLL descargadas:** borrar la carpeta `bin` del proyecto y recompilar.
+- **El almacén no se conecta a SQL Server:** revisar que el TCP/IP esté habilitado en el puerto 1433 y la clave de `sa`.
+- **"No se pudo conectar con el almacén":** el almacén (puerto 5000) debe estar encendido antes que el verificador.
+- **Para apagar** el almacén o el verificador: `Ctrl + C` en su terminal.

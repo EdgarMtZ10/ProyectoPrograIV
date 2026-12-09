@@ -40,7 +40,7 @@ def main():
 def atender_cliente(conexion, direccion): 
     with conexion: 
         try: 
-            datos = conexion.recv(TAMANO_BUFFER)
+            datos = _recibir_trama(conexion)
             if not datos: 
                 return
             trama = datos.decode("utf-8")
@@ -51,6 +51,24 @@ def atender_cliente(conexion, direccion):
             conexion.sendall(respuesta.encode("utf-8"))
         except (OSError, UnicodeDecodeError) as error:
             print(f"Error atendiendo a {direccion}: {error}")
+
+def _recibir_trama(conexion):
+    """Lee hasta tener un JSON completo"""
+    datos = b""
+    while True:
+        try:
+            bloque = conexion.recv(TAMANO_BUFFER)
+        except socket.timeout:
+            return datos
+        if not bloque:
+            return datos
+        datos += bloque
+        conexion.settimeout(1.0) 
+        try:
+            json.loads(datos.decode("utf-8"))
+            return datos
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            continue
 
 #marcador temporal 
 def _procesar(trama):
