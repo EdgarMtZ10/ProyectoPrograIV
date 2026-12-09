@@ -24,10 +24,9 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="menuPrincipal">
-                    @* Menú principal  *@
+                    @* Menú principal *@
                     <ul class="navbar-nav me-auto">
-                        <li class="nav-item">@Html.ActionLink("Registro", "Index", "Registro", null, new { @class = "nav-link" })</li>
-                        <li class="nav-item">@Html.ActionLink("Login", "Index", "Login", null, new { @class = "nav-link" })</li>
+                        <li class="nav-item">@Html.ActionLink("Productos disponibles", "Index", "Tienda", null, new { @class = "nav-link" })</li>
                         <li class="nav-item">
                             <a class="nav-link" href="@Url.Action("Carrito", "Tienda")">
                                 Carrito de compras
@@ -37,15 +36,20 @@
                                 }
                             </a>
                         </li>
-                        <li class="nav-item">@Html.ActionLink("Pedidos", "Index", "Pedidos", null, new { @class = "nav-link" })</li>
+                        @if (SesionWeb.HayCliente)
+                        {
+                            <li class="nav-item">@Html.ActionLink("Pedidos", "Index", "Pedidos", null, new { @class = "nav-link" })</li>
+                        }
                     </ul>
 
-                    @* usuario ingresado y Salir *@
-                    @if (SesionWeb.HayCliente)
-                    {
-                        <ul class="navbar-nav align-items-md-center">
+                   
+                    <ul class="navbar-nav align-items-md-center">
+                        @if (SesionWeb.HayCliente)
+                        {
                             <li class="nav-item">
-                                <span class="navbar-text me-2">@SesionWeb.Usuario</span>
+                                <a class="nav-link" href="@Url.Action("Editar", "Registro")" title="Ver y editar mis datos">
+                                    @SesionWeb.Usuario
+                                </a>
                             </li>
                             <li class="nav-item">
                                 @using (Html.BeginForm("Salir", "Login", FormMethod.Post, new { @class = "d-inline" }))
@@ -54,8 +58,13 @@
                                     <button type="submit" class="nav-link btn btn-link">Salir</button>
                                 }
                             </li>
-                        </ul>
-                    }
+                        }
+                        else
+                        {
+                            <li class="nav-item">@Html.ActionLink("Registro", "Index", "Registro", null, new { @class = "nav-link" })</li>
+                            <li class="nav-item">@Html.ActionLink("Iniciar sesión", "Index", "Login", null, new { @class = "nav-link" })</li>
+                        }
+                    </ul>
                 </div>
             </div>
         </nav>

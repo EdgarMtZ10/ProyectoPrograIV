@@ -35,7 +35,9 @@ namespace WebCliente.Controllers
 
             if (!ModelState.IsValid)
                 return View(modelo);
-
+            modelo.Nombre = modelo.Nombre.Trim();
+            modelo.PrimerApellido = modelo.PrimerApellido.Trim();
+            modelo.SegundoApellido = modelo.SegundoApellido.Trim();
             try
             {
                 var servicio = new ServicioAutenticacionSoapClient();
@@ -125,7 +127,9 @@ namespace WebCliente.Controllers
 
             if (!ModelState.IsValid)
                 return View(modelo);
-
+            modelo.Nombre = modelo.Nombre.Trim();
+            modelo.PrimerApellido = modelo.PrimerApellido.Trim();
+            modelo.SegundoApellido = modelo.SegundoApellido.Trim();
             try
             {
                 var consultas = new ServicioConsultasUsuariosSoapClient();
