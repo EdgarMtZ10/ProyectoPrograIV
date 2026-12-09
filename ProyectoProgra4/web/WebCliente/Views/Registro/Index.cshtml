@@ -86,12 +86,12 @@
                     @Html.LabelFor(m => m.Contrasena,
                              new { @class = "form-label" })
                     @Html.PasswordFor(m => m.Contrasena,
-                             new { @class = "form-control", maxlength = "30" })
+                             new { @class = "form-control", maxlength = "14" })
                     @Html.ValidationMessageFor(m => m.Contrasena,
                              "", new { @class = "text-danger" })
 
                     <small class="text-muted">
-                        Debe contener entre 12 y 30 caracteres,
+                        Debe contener exactamente 14 caracteres,
                         incluyendo mayúscula, minúscula, número y símbolo.
                     </small>
                 </div>
@@ -100,7 +100,7 @@
                     @Html.LabelFor(m => m.ConfirmarContrasena,
                              new { @class = "form-label" })
                     @Html.PasswordFor(m => m.ConfirmarContrasena,
-                             new { @class = "form-control", maxlength = "30" })
+                             new { @class = "form-control", maxlength = "14" })
                     @Html.ValidationMessageFor(m => m.ConfirmarContrasena,
                              "", new { @class = "text-danger" })
                 </div>

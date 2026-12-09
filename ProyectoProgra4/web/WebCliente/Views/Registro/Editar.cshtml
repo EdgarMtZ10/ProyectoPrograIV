@@ -89,13 +89,13 @@
                     @Html.LabelFor(m => m.NuevaContrasena,
                              new { @class = "form-label" })
                     @Html.PasswordFor(m => m.NuevaContrasena,
-                             new { @class = "form-control", maxlength = "30", autocomplete = "new-password" })
+                             new { @class = "form-control", maxlength = "14", autocomplete = "new-password" })
                     @Html.ValidationMessageFor(m => m.NuevaContrasena,
                              "", new { @class = "text-danger" })
 
                     <small class="text-muted">
                         Déjela en blanco para conservar su contraseña actual.
-                        Si la cambia, debe tener entre 12 y 30 caracteres,
+                        Si la cambia, debe tener exactamente 14 caracteres,
                         incluyendo mayúscula, minúscula, número y símbolo.
                     </small>
                 </div>
@@ -104,7 +104,7 @@
                     @Html.LabelFor(m => m.ConfirmarContrasena,
                              new { @class = "form-label" })
                     @Html.PasswordFor(m => m.ConfirmarContrasena,
-                             new { @class = "form-control", maxlength = "30", autocomplete = "new-password" })
+                             new { @class = "form-control", maxlength = "14", autocomplete = "new-password" })
                     @Html.ValidationMessageFor(m => m.ConfirmarContrasena,
                              "", new { @class = "text-danger" })
                 </div>

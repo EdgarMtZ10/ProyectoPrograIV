@@ -44,11 +44,11 @@ namespace WebCliente.Models
         public string Usuario { get; set; }
 
         // Opcional: si queda vacía se conserva la contraseña actual.
-        // Si se escribe, de 12 a 30: mayúscula, minúscula, número y un carácter especial.
-        [StringLength(30, MinimumLength = 12,
-            ErrorMessage = "La contraseña debe tener entre 12 y 30 caracteres.")]
+        // Si se escribe, exactamente 14: mayúscula, minúscula, número y un carácter especial.
+        [StringLength(14, MinimumLength = 14,
+            ErrorMessage = "La contraseña debe tener exactamente 14 caracteres.")]
         [RegularExpression(
-            @"^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*\p{Nd})(?=.*[^\p{L}\p{Nd}\s]).{12,30}$",
+            @"^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*\p{Nd})(?=.*[^\p{L}\p{Nd}\s]).{14}$",
             ErrorMessage = "Debe incluir mayúscula, minúscula, número y símbolo.")]
         [DataType(DataType.Password)]
         [Display(Name = "Nueva contraseña (opcional)")]
