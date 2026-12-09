@@ -14,19 +14,19 @@ namespace WebCliente.Models
 
         // Solo letras y espacios entre palabras, máximo 20 letras (los espacios no cuentan).
         [Required(ErrorMessage = "El nombre es obligatorio.")]
-        [RegularExpression(@"^(?=(?:\s*\p{L}){1,20}\s*$)\p{L}+( \p{L}+)*$",
+        [RegularExpression(@"^(?=(?:\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]){1,20}\s*$)\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\s*$",
             ErrorMessage = "El nombre solo puede contener letras y espacios (máximo 20 letras).")]
         [Display(Name = "Nombre")]
         public string Nombre { get; set; }
 
         [Required(ErrorMessage = "El primer apellido es obligatorio.")]
-        [RegularExpression(@"^(?=(?:\s*\p{L}){1,20}\s*$)\p{L}+( \p{L}+)*$",
+        [RegularExpression(@"^(?=(?:\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]){1,20}\s*$)\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\s*$",
             ErrorMessage = "El primer apellido solo puede contener letras y espacios (máximo 20 letras).")]
         [Display(Name = "Primer apellido")]
         public string PrimerApellido { get; set; }
 
         [Required(ErrorMessage = "El segundo apellido es obligatorio.")]
-        [RegularExpression(@"^(?=(?:\s*\p{L}){1,20}\s*$)\p{L}+( \p{L}+)*$",
+        [RegularExpression(@"^(?=(?:\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]){1,20}\s*$)\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\s*$",
             ErrorMessage = "El segundo apellido solo puede contener letras y espacios (máximo 20 letras).")]
         [Display(Name = "Segundo apellido")]
         public string SegundoApellido { get; set; }
@@ -50,7 +50,7 @@ namespace WebCliente.Models
         [StringLength(14, MinimumLength = 14,
             ErrorMessage = "La contraseña debe tener exactamente 14 caracteres.")]
         [RegularExpression(
-            @"^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*\p{Nd})(?=.*[^\p{L}\p{Nd}\s]).{14}$",
+            @"^(?=.*[A-ZÁÉÍÓÚÑÜ])(?=.*[a-záéíóúñü])(?=.*\d)(?=.*[^A-Za-zÁÉÍÓÚÑÜáéíóúñü0-9\s]).{14}$",
             ErrorMessage = "Debe incluir mayúscula, minúscula, número y símbolo.")]
         [DataType(DataType.Password)]
         [Display(Name = "Contraseña")]

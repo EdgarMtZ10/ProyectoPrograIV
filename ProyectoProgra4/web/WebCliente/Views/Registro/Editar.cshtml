@@ -109,6 +109,46 @@
                              "", new { @class = "text-danger" })
                 </div>
 
+                <input type="hidden" name="TieneFacturacion" value="@(Model.TieneFacturacion ? "true" : "false")" />
+
+                if (Model.TieneFacturacion)
+                {
+                    <fieldset class="mb-3">
+                        <legend class="h5 mt-2">Datos de facturación</legend>
+                        <div class="row g-3">
+                            <div class="col-sm-3">
+                                @Html.LabelFor(m => m.Pais, new { @class = "form-label" })
+                                @Html.TextBoxFor(m => m.Pais,
+                                         new { @class = "form-control text-uppercase", maxlength = "2" })
+                                @Html.ValidationMessageFor(m => m.Pais, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-sm-9">
+                                @Html.LabelFor(m => m.Telefono, new { @class = "form-label" })
+                                @Html.TextBoxFor(m => m.Telefono,
+                                         new { @class = "form-control", maxlength = "18", type = "tel" })
+                                @Html.ValidationMessageFor(m => m.Telefono, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-12">
+                                @Html.LabelFor(m => m.Direccion, new { @class = "form-label" })
+                                @Html.TextAreaFor(m => m.Direccion,
+                                         new { @class = "form-control", rows = "2", maxlength = "150" })
+                                @Html.ValidationMessageFor(m => m.Direccion, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </fieldset>
+                }
+                else if (ViewBag.AvisoFacturacion != null)
+                {
+                    <div class="alert alert-warning">@ViewBag.AvisoFacturacion</div>
+                }
+                else
+                {
+                    <p class="text-muted small mb-3">
+                        Los datos de facturación (país, teléfono y dirección) se solicitan en su primera compra.
+                        Después podrá cambiarlos aquí.
+                    </p>
+                }
+
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-primary">
                         Guardar cambios

@@ -12,19 +12,19 @@ namespace WebCliente.Models
 
         // Solo letras y espacios entre palabras, máximo 20 letras (los espacios no cuentan).
         [Required(ErrorMessage = "El nombre es obligatorio.")]
-        [RegularExpression(@"^(?=(?:\s*\p{L}){1,20}\s*$)\p{L}+( \p{L}+)*$",
+        [RegularExpression(@"^(?=(?:\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]){1,20}\s*$)\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\s*$",
             ErrorMessage = "El nombre solo puede contener letras y espacios (máximo 20 letras).")]
         [Display(Name = "Nombre")]
         public string Nombre { get; set; }
 
         [Required(ErrorMessage = "El primer apellido es obligatorio.")]
-        [RegularExpression(@"^(?=(?:\s*\p{L}){1,20}\s*$)\p{L}+( \p{L}+)*$",
+        [RegularExpression(@"^(?=(?:\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]){1,20}\s*$)\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\s*$",
             ErrorMessage = "El primer apellido solo puede contener letras y espacios (máximo 20 letras).")]
         [Display(Name = "Primer apellido")]
         public string PrimerApellido { get; set; }
 
         [Required(ErrorMessage = "El segundo apellido es obligatorio.")]
-        [RegularExpression(@"^(?=(?:\s*\p{L}){1,20}\s*$)\p{L}+( \p{L}+)*$",
+        [RegularExpression(@"^(?=(?:\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]){1,20}\s*$)\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+(?: [A-Za-zÁÉÍÓÚáéíóúÑñÜü]+)*\s*$",
             ErrorMessage = "El segundo apellido solo puede contener letras y espacios (máximo 20 letras).")]
         [Display(Name = "Segundo apellido")]
         public string SegundoApellido { get; set; }
@@ -59,5 +59,24 @@ namespace WebCliente.Models
         [DataType(DataType.Password)]
         [Display(Name = "Confirmar nueva contraseña")]
         public string ConfirmarContrasena { get; set; }
+
+        // ---------- Datos de facturación (MySQL) ----------
+      
+
+        public bool TieneFacturacion { get; set; }
+
+        [RegularExpression(@"^\s*[A-Za-z]{2}\s*$",
+            ErrorMessage = "País: código de 2 letras (por ejemplo CR).")]
+        [Display(Name = "País")]
+        public string Pais { get; set; }
+
+        [RegularExpression(@"^\s*(\+?506[ -]?)?[245678]\d{3}[ -]?\d{4}\s*$",
+            ErrorMessage = "Teléfono: 8 dígitos y debe empezar con 2, 4, 5, 6, 7 u 8.")]
+        [Display(Name = "Teléfono")]
+        public string Telefono { get; set; }
+
+        [StringLength(150, ErrorMessage = "Dirección: máximo 150 caracteres.")]
+        [Display(Name = "Dirección")]
+        public string Direccion { get; set; }
     }
 }
