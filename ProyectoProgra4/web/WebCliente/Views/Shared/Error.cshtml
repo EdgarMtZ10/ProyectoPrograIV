@@ -1,14 +1,5 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <meta name="viewport" content="width=device-width" />
-    <title>Error</title>
-</head>
-<body>
-    <hgroup>
-        <h1>Error.</h1>
-        <h2>Error al procesar la solicitud.</h2>
-    </hgroup>
-</body>
-</html>
+﻿@{
+    ViewBag.Title = "Error";
+}
+<div class="alert alert-danger" role="alert">Error al realizar el proceso. Intente de nuevo.</div>
+<a href="@Url.Action("Index", "Tienda")" class="btn btn-primary">Volver a productos disponibles</a>
