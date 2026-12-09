@@ -7,8 +7,9 @@ namespace WsAutenticacion
 {
     public class Validador
     {
-        // Contraseña de exactamente 14 caracteres.
-        public const int LargoContrasena = 14;
+        // Contraseña de 12 a 30 caracteres.
+        public const int LargoMinContrasena = 12;
+        public const int LargoMaxContrasena = 30;
 
         public const string EstadoActivo = "1";
         public const string EstadoInactivo = "2";
@@ -63,11 +64,11 @@ namespace WsAutenticacion
                 && v.IndexOf(' ') < 0;
         }
 
-        // Contraseña de 14 caracteres:
+        // Contraseña de 12 a 30 caracteres:
         // 1 mayúscula, 1 minúscula, 1 número y 1 especial.
         public static bool ContrasenaValida(string v)
         {
-            if (v == null || v.Length != LargoContrasena)
+            if (v == null || v.Length < LargoMinContrasena || v.Length > LargoMaxContrasena)
                 return false;
 
             return v.Any(char.IsUpper)

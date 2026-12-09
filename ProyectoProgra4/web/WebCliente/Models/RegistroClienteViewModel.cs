@@ -45,12 +45,12 @@ namespace WebCliente.Models
         [Display(Name = "Usuario")]
         public string Usuario { get; set; }
 
-        // Exactamente 14: mayúscula, minúscula, número y un carácter especial.
+        // De 12 a 30: mayúscula, minúscula, número y un carácter especial.
         [Required(ErrorMessage = "La contraseña es obligatoria.")]
-        [StringLength(14, MinimumLength = 14,
-            ErrorMessage = "La contraseña debe tener exactamente 14 caracteres.")]
+        [StringLength(30, MinimumLength = 12,
+            ErrorMessage = "La contraseña debe tener entre 12 y 30 caracteres.")]
         [RegularExpression(
-            @"^(?=.*[A-ZÁÉÍÓÚÑÜ])(?=.*[a-záéíóúñü])(?=.*\d)(?=.*[^A-Za-zÁÉÍÓÚÑÜáéíóúñü0-9\s]).{14}$",
+            @"^(?=.*[A-ZÁÉÍÓÚÑÜ])(?=.*[a-záéíóúñü])(?=.*\d)(?=.*[^A-Za-zÁÉÍÓÚÑÜáéíóúñü0-9\s]).{12,30}$",
             ErrorMessage = "Debe incluir mayúscula, minúscula, número y símbolo.")]
         [DataType(DataType.Password)]
         [Display(Name = "Contraseña")]
