@@ -17,7 +17,7 @@ namespace WebAdmin.Controllers
         {
             if (SesionWeb.EsAdministrador)
             {
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Productos");
             }
 
             ViewBag.ReturnUrl = returnUrl;
@@ -89,7 +89,7 @@ namespace WebAdmin.Controllers
                 }
 
                 // Enviar al administrador a la página principal.
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Productos");
             }
             catch (Exception)
             {
