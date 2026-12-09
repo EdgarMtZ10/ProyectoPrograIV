@@ -344,16 +344,19 @@ namespace WebCliente.Controllers
             }
         }
 
-        // Si el número de compra ya fue usado por otra compra al mismo tiempo, se reintenta una vez 
+        // Si el número de compra ya fue usado por otra compra al mismo tiempo, se reintenta        
         private static Verificador.Respuesta RegistrarCompra(PagoVista pago, List<LineaCarrito> lineas,
                                                              decimal total, out string numeroCompra)
         {
             Verificador.Respuesta respuesta = null;
             numeroCompra = null;
 
-            for (int intento = 1; intento <= 2; intento++)
+            for (int intento = 1; intento <= 5; intento++)
             {
-                numeroCompra = SiguienteNumeroCompra();
+                // intenta con el numero que devuelve MYSQL si falla intenta con el que sigue .
+                numeroCompra = intento == 1
+                    ? SiguienteNumeroCompra()
+                    : (long.Parse(numeroCompra, CultureInfo.InvariantCulture) + 1).ToString(CultureInfo.InvariantCulture);
                 respuesta = EnviarCompra(numeroCompra, pago, lineas, total);
 
                 bool numeroRepetido = respuesta != null && !respuesta.Resultado
