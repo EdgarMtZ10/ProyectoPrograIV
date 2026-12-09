@@ -59,5 +59,24 @@ namespace WebCliente.Models
         [DataType(DataType.Password)]
         [Display(Name = "Confirmar nueva contraseña")]
         public string ConfirmarContrasena { get; set; }
+
+        // ---------- Datos de facturación (MySQL) ----------
+      
+
+        public bool TieneFacturacion { get; set; }
+
+        [RegularExpression(@"^\s*[A-Za-z]{2}\s*$",
+            ErrorMessage = "País: código de 2 letras (por ejemplo CR).")]
+        [Display(Name = "País")]
+        public string Pais { get; set; }
+
+        [RegularExpression(@"^\s*(\+?506[ -]?)?[245678]\d{3}[ -]?\d{4}\s*$",
+            ErrorMessage = "Teléfono: 8 dígitos y debe empezar con 2, 4, 5, 6, 7 u 8.")]
+        [Display(Name = "Teléfono")]
+        public string Telefono { get; set; }
+
+        [StringLength(150, ErrorMessage = "Dirección: máximo 150 caracteres.")]
+        [Display(Name = "Dirección")]
+        public string Direccion { get; set; }
     }
 }
