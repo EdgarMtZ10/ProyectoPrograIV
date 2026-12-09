@@ -1,5 +1,4 @@
-﻿@* Vista de detalle de una compra especifica (Historia ADM4) *@
-@model WebAdmin.WsConsultasAlmacenRef.CompraDetalleDto
+﻿@model WebAdmin.WsConsultasAlmacenRef.CompraDetalleDto
 @{
     ViewBag.Title = "Detalle de Compra";
     string fechaMostrar = (Model != null && Model.FechaCompra != null && Model.FechaCompra.Length == 8)
@@ -7,77 +6,61 @@
         : (Model != null ? Model.FechaCompra : string.Empty);
 }
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-<link href="@Url.Content("~/Content/almacen.css")" rel="stylesheet" type="text/css" />
+<h2 class="mb-3">Detalle de Compra</h2>
 
-<div class="ed-shell">
-    <header class="ed-header">
-        <span class="ed-kicker">Almacen / Ingresos</span>
-        <h2>Detalle de Compra</h2>
-    </header>
+@if (ViewBag.ErrorServicio != null)
+{
+    <div class="alert alert-danger" role="alert">@ViewBag.ErrorServicio</div>
+}
 
-    @if (ViewBag.ErrorServicio != null)
-    {
-        <div class="ed-notice ed-notice--error">@ViewBag.ErrorServicio</div>
-    }
+@if (Model != null)
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Número de Ingreso</dt>
+                <dd class="col-sm-9">@Model.NumeroIngreso</dd>
 
-    @if (Model != null)
-    {
-        <div class="ed-meta-list">
-            <div class="ed-meta-row">
-                <span class="ed-meta-term">Numero de Ingreso</span>
-                <span class="ed-meta-val">@Model.NumeroIngreso</span>
-            </div>
-            <div class="ed-meta-row">
-                <span class="ed-meta-term">Fecha de Compra</span>
-                <span class="ed-meta-val">@fechaMostrar</span>
-            </div>
-            <div class="ed-meta-row">
-                <span class="ed-meta-term">Cedula Juridica</span>
-                <span class="ed-meta-val">@Model.CedulaJuridica</span>
-            </div>
-            <div class="ed-meta-row">
-                <span class="ed-meta-term">Proveedor</span>
-                <span class="ed-meta-val">@Model.NombreEmpresa</span>
-            </div>
+                <dt class="col-sm-3">Fecha de Compra</dt>
+                <dd class="col-sm-9">@fechaMostrar</dd>
+
+                <dt class="col-sm-3">Cédula Jurídica</dt>
+                <dd class="col-sm-9">@Model.CedulaJuridica</dd>
+
+                <dt class="col-sm-3">Proveedor</dt>
+                <dd class="col-sm-9 mb-0">@Model.NombreEmpresa</dd>
+            </dl>
         </div>
-
-        <h3 class="ed-section-title">Productos Ingresados</h3>
-        <div class="ed-table-wrap">
-            <table class="ed-table">
-                <thead>
-                    <tr>
-                        <th>Codigo de Producto</th>
-                        <th>Nombre del Producto</th>
-                        <th>Cantidad</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model.Lineas != null && Model.Lineas.Any())
-                    {
-                        foreach (var linea in Model.Lineas)
-                        {
-                            <tr>
-                                <td>@linea.Codigo</td>
-                                <td>@linea.Nombre</td>
-                                <td>@linea.Cantidad</td>
-                            </tr>
-                        }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="3">Esta compra no tiene lineas registradas.</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    }
-
-    <div class="ed-actions">
-        <a href="@Url.Action("Index", "Compras")" class="ed-btn">Volver al Listado</a>
     </div>
-</div>
+
+    <h3 class="h5 mb-3">Productos Ingresados</h3>
+
+    if (Model.Lineas != null && Model.Lineas.Any())
+    {
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Código de Producto</th>
+                    <th>Nombre del Producto</th>
+                    <th class="text-end">Cantidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var linea in Model.Lineas)
+                {
+                    <tr>
+                        <td>@linea.Codigo</td>
+                        <td>@linea.Nombre</td>
+                        <td class="text-end">@linea.Cantidad</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">Esta compra no tiene líneas registradas.</div>
+    }
+}
+
+<a href="@Url.Action("Index", "Compras")" class="btn btn-outline-secondary mt-2">Volver al Listado</a>

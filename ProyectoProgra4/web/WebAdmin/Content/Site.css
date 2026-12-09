@@ -18,3 +18,9 @@ select,
 textarea {
     max-width: 280px;
 }
+
+/* Permite ancho completo en celdas de tabla dinamica */
+table input,
+table select {
+    max-width: 100%;
+}
