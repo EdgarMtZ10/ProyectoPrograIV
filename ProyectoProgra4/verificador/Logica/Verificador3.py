@@ -19,6 +19,9 @@ def registrar(trama, origen="simulador"):
     """Movimiento de entrada: trama que llega al verificador (o respuesta que llega del almacen)"""
     _encolar("entrada", "origen", origen, trama)
 
+def registrar_salida(trama, destino="simulador"):
+    """Movimiento de salida: trama que el verificador envia a otro componente (por ejemplo al almacen)"""
+    _encolar("salida", "destino", destino, trama)
 
 def registrar_resultado(operacion, respuesta, destino="simulador"):
     """Resultado final de un proceso: EXITOSO o ERROR, con el detalle por campo si hubo error"""
